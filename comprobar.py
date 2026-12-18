@@ -8,7 +8,7 @@ import sys
 BASE = Path(__file__).resolve().parent
 REGISTRO = BASE / ".curso/resultados.json"
 LABS = json.loads((BASE / "laboratorios.json").read_text(encoding="utf8"))
-PASOS = ["1.1", "1.2", "1.3", "1"]
+PASOS = {u: [f"{u}.1", f"{u}.2", f"{u}.3", u] for u in ("1", "2")}
 
 
 def prueba(condicion, mensaje):
@@ -60,6 +60,15 @@ def comprobar(k):
             t.crear_tarea=crear
 
 
+SALIDA = """Entrada: [27, 14, 14, 31]
+Aceptadas: [27, 14, 31]
+Índices descartados: [2]
+Revisar: [31]
+#27 | Leer | baja | Pendiente | Sin taller
+#14 | Leer | alta | Hecha | T01
+#31 | Leer | media | Pendiente | T01"""
+
+
 def ejecutar(args):
     try:
         r=subprocess.run([sys.executable,"-B",*args],cwd=BASE,capture_output=True,text=True,encoding="utf8",timeout=5,stdin=subprocess.DEVNULL)
@@ -72,17 +81,22 @@ def ejecutar(args):
 
 def main(args):
     lab=len(args)==2 and args[0]=="lab" and args[1] in LABS
-    if not lab and (len(args)!=1 or args[0] not in PASOS):
-        print("Usa 1.1, 1.2, 1.3, 1 o lab 01.1 a lab 01.8 o lab extra01.")
+    unidad = args[0].split(".")[0] if args else ""
+    pasos = PASOS.get(unidad, [])
+    if not lab and (len(args)!=1 or args[0] not in pasos):
+        print("Usa 1.1 a 1.3, 1, 2.1 a 2.3, 2 o lab seguido del nombre del ejercicio sin .py.")
         return 2
-    ruta=BASE/("labs/"+args[1]+".py" if lab else "centro/tareas.py")
+    ruta=BASE/("labs/"+args[1]+".py" if lab else "centro/colecciones.py" if unidad=="2" else "centro/tareas.py")
     if not ruta.is_file() or ruta.resolve()!=ruta:
         print("Revisa el archivo",ruta.name)
         return 1
     huella=hashlib.sha256(ruta.read_bytes()).hexdigest()
     datos=json.loads(REGISTRO.read_text()) if REGISTRO.exists() else {}
+    dependencias = {}
+    if unidad=="2":
+        dependencias["tareas"] = hashlib.sha256((BASE/"centro/tareas.py").read_bytes()).hexdigest()
     def guardar(clave,error=""):
-        datos[clave]=dict(ok=not error,huella=huella,intentos=datos.get(clave,{}).get("intentos",0)+1,pendientes=[error] if error else [])
+        datos[clave]=dict(ok=not error,huella=huella,dependencias=dependencias,intentos=datos.get(clave,{}).get("intentos",0)+1,pendientes=[error] if error else [])
     fallo=""
     if lab:
         clave="lab-"+args[1]
@@ -95,9 +109,20 @@ def main(args):
         guardar(clave,fallo)
     else:
         clave=args[0]
-        nivel=PASOS.index(clave)+1
+        nivel=pasos.index(clave)+1
         for i in range(1,nivel+1):
             try:
+                if unidad=="2":
+                    if i==4:
+
+                        ejecutar(["-m","centro.pruebas"])
+                        ejecutar(["-c","from comprobar import comprobar; comprobar(4)"])
+                    prueba(ejecutar(["-c", f"from comprobar_colecciones import comprobar; comprobar({i}); print('OK')"])=="OK",
+                           "Devuelve los resultados sin imprimir dentro de las funciones.")
+                    if i==4:
+                        prueba(ejecutar(["-m","centro.colecciones"])==SALIDA, "Comprueba el lote de ejemplo y las fichas de la unidad 01.")
+                    guardar(pasos[i-1])
+                    continue
                 if i==4:
                     ejecutar(["-m","centro.pruebas"])
                     prueba(ejecutar(["-c","from centro.operaciones import convertir; print(convertir(25))"])=="77.0","Revisa la conversión de Foundations II. Debe dar 77.0.")
@@ -105,10 +130,10 @@ def main(args):
                 if i==4:
                     prueba(ejecutar(["-m","centro.tareas"])=="#27 | Leer | baja | Pendiente | Sin taller\n#14 | Leer | alta | Hecha | T01","Revisa el bloque de ejecución al pie de tareas.py.")
             except ValueError as e:
-                fallo=f"{PASOS[i-1]} · {e}"
-            guardar(PASOS[i-1],fallo)
+                fallo=f"{pasos[i-1]} · {e}"
+            guardar(pasos[i-1],fallo)
             if fallo:
-                if PASOS[i-1]!=clave:
+                if pasos[i-1]!=clave:
                     guardar(clave,fallo)
                 break
     REGISTRO.parent.mkdir(exist_ok=True)

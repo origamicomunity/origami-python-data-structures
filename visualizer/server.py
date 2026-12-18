@@ -13,7 +13,12 @@ import webbrowser
 BASE = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((BASE/"plataforma.json").read_text(encoding="utf8"))
 CURSO = CONFIG["curso"]
-ARCHIVOS = {"tareas":"centro/tareas.py", **{f"01.{i}":f"labs/01.{i}.py" for i in range(1,9)}, "extra01":"labs/extra01.py"}
+MODULOS = {"1": "tareas", "2": "colecciones"}
+ARCHIVOS = {m: f"centro/{m}.py" for m in MODULOS.values()}
+for unidad in MODULOS:
+    for lab in [f"0{unidad}.{i}" for i in range(1,9)] + [f"extra0{unidad}"]:
+        ARCHIVOS[lab] = f"labs/{lab}.py"
+RETOS = [k for u in MODULOS for k in (f"{u}.1", f"{u}.2", f"{u}.3", u)]
 
 
 def sesion(nueva=False):
@@ -46,10 +51,10 @@ def progreso():
     except FileNotFoundError:
         datos={}
     for clave, dato in datos.items():
-        nombre=ARCHIVOS.get(clave[4:] if clave.startswith("lab-") else "tareas")
+        nombre=ARCHIVOS.get(clave[4:] if clave.startswith("lab-") else MODULOS.get(clave.split(".")[0]))
         try:
-            dato["cambio"]=hashlib.sha256(leer(nombre,64000)).hexdigest()!=dato["huella"]
-        except (OSError,KeyError):
+            dato["cambio"]=hashlib.sha256(leer(nombre,64000)).hexdigest()!=dato["huella"] or any(hashlib.sha256(leer(ARCHIVOS[m],64000)).hexdigest()!=h for m,h in dato.get("dependencias",{}).items())
+        except (OSError,KeyError,TypeError):
             dato["cambio"]=True
     return datos
 
@@ -95,7 +100,7 @@ def manejador(token,origen):
                 if ruta=="/api/servidor":
                     return self.enviar(200,dict(curso=CURSO,api=1))
                 if ruta=="/api/curso/retos":
-                    return self.enviar(200,dict(archivos=ARCHIVOS,retos=["1.1","1.2","1.3","1"]))
+                    return self.enviar(200,dict(archivos=ARCHIVOS,retos=RETOS))
                 if ruta=="/api/curso/progreso":
                     return self.enviar(200,progreso())
                 if ruta.startswith("/api/curso/codigo/"):
@@ -110,6 +115,7 @@ def manejador(token,origen):
 
 def main():
     parser=argparse.ArgumentParser()
+    parser.add_argument("--unidad",choices=("01","02"))
     parser.add_argument("--puerto",type=int,default=CONFIG["puerto"])
     parser.add_argument("--origen",default=CONFIG["plataforma_url"])
     parser.add_argument("--nuevo-token",action="store_true")
@@ -125,7 +131,8 @@ def main():
     token=sesion(args.nuevo_token)
     servidor.RequestHandlerClass=manejador(token,origen)
     codigo=f"{args.puerto}-{token}"
-    url=origen+"/?curso=estructuras#conectar="+codigo
+    unidad = "&unidad="+args.unidad if args.unidad else ""
+    url=origen+"/?curso=estructuras"+unidad+"#conectar="+codigo
     print("Python Data Structures · Abre el enlace privado y deja esta terminal abierta.\n"+url+
           "\nCódigo para conexión manual · "+codigo+"\nCtrl+C para detener.",flush=True)
     if args.abrir:

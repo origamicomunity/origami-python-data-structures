@@ -1,4 +1,4 @@
-# Python Data Structures · Unidad 01
+# Python Data Structures · Unidades 01 y 02
 
 [Guía de la unidad](https://origami-agent-playground.vercel.app/#/estructuras/01/teoria) · [Práctica](https://origami-agent-playground.vercel.app/#/estructuras/01/practica) · [Repaso](https://origami-agent-playground.vercel.app/#/estructuras/01/repaso)
 
@@ -47,3 +47,20 @@ Edita el archivo de la consigna y compruébalo en la segunda terminal.
     python3 comprobar.py lab 01.1
 
 Sustituye `01.1` por el número del laboratorio hasta `01.8` o por `extra01` para el desafío de transferencia.
+
+## Unidad 02 · Colecciones e identidad
+
+Continúa en la misma carpeta y conserva el trabajo de la unidad 01. Si ya tienes `centro/colecciones.py`, no necesitas otra descarga. Si vienes de la primera edición, usa la copia de la unidad 02 que ofrece la guía y lleva tus archivos de `centro` a esa copia sin sustituir `colecciones.py`. Guarda tu carpeta original.
+
+Comprueba tu punto de partida con `python3 comprobar.py 1`. Reinicia el servidor desde la carpeta actualizada con `python3 visualizer/server.py --unidad 02`. Para una vista previa local añade `--origen` seguido de la dirección de la guía sin la ruta.
+
+Edita **centro/colecciones.py**. Trabaja con las tareas originales, sin cambiar el menú.
+
+| Paso | Objetivo | Comprobación |
+| --- | --- | --- |
+| 2.1 | Conservar el orden y las repeticiones de los ID | `python3 comprobar.py 2.1` |
+| 2.2 | Formar la tupla de taller y título | `python3 comprobar.py 2.2` |
+| 2.3 | Descartar reenvíos y marcar coincidencias para revisión | `python3 comprobar.py 2.3` |
+| Misión | Generar un informe reutilizando las fichas | `python3 -m centro.colecciones` y luego `python3 comprobar.py 2` |
+
+Los laboratorios usan `python3 comprobar.py lab 02.1` hasta `02.8` y `extra02`. El informe se genera en memoria. Conserva las funciones para la unidad 03.
