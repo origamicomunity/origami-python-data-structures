@@ -1,4 +1,4 @@
-# Python Data Structures · Unidades 01 y 02
+# Python Data Structures · Unidades 01 a 03
 
 [Guía de la unidad](https://origami-agent-playground.vercel.app/#/estructuras/01/teoria) · [Práctica](https://origami-agent-playground.vercel.app/#/estructuras/01/practica) · [Repaso](https://origami-agent-playground.vercel.app/#/estructuras/01/repaso)
 
@@ -64,3 +64,24 @@ Edita **centro/colecciones.py**. Trabaja con las tareas originales, sin cambiar 
 | Misión | Generar un informe reutilizando las fichas | `python3 -m centro.colecciones` y luego `python3 comprobar.py 2` |
 
 Los laboratorios usan `python3 comprobar.py lab 02.1` hasta `02.8` y `extra02`. El informe se genera en memoria. Conserva las funciones para la unidad 03.
+
+## Unidad 03 · Operaciones sobre tareas
+
+Continúa con la lista de aceptadas de la unidad 02. Si no tienes `centro/agenda.py`, descarga la base de la unidad 03 desde la práctica y extráela en una carpeta nueva. Para usar tus soluciones anteriores lleva allí tus archivos de `centro` sin sustituir `agenda.py`. La descarga también incluye las versiones de referencia de las unidades 01 y 02.
+
+En la primera terminal verifica la base y conecta la guía. Para una vista local añade `--origen` seguido de la dirección del frontend sin la ruta.
+
+    python3 comprobar.py 1
+    python3 comprobar.py 2
+    python3 visualizer/server.py --unidad 03
+
+En la segunda terminal trabaja en **centro/agenda.py**. Conserva el lote inicial y usa el ID para distinguir las tres lecturas.
+
+| Paso | Objetivo | Comprobación |
+| --- | --- | --- |
+| 3.1 | Consultar una copia o devolver None | `python3 comprobar.py 3.1` |
+| 3.2 | Agregar sin duplicar el ID | `python3 comprobar.py 3.2` |
+| 3.3 | Completar y distinguir un reintento de un ID ausente | `python3 comprobar.py 3.3` |
+| Misión | Eliminar por ID y encadenar los cambios en una sesión | `python3 -m centro.agenda` y luego `python3 comprobar.py 3` |
+
+Para los laboratorios ejecuta `python3 comprobar.py lab 03.1` hasta `03.8` o `extra03`. La agenda vive en memoria y el menú original se conserva.

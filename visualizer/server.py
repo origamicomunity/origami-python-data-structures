@@ -13,7 +13,7 @@ import webbrowser
 BASE = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((BASE/"plataforma.json").read_text(encoding="utf8"))
 CURSO = CONFIG["curso"]
-MODULOS = {"1": "tareas", "2": "colecciones"}
+MODULOS = {"1": "tareas", "2": "colecciones", "3": "agenda"}
 ARCHIVOS = {m: f"centro/{m}.py" for m in MODULOS.values()}
 for unidad in MODULOS:
     for lab in [f"0{unidad}.{i}" for i in range(1,9)] + [f"extra0{unidad}"]:
@@ -115,7 +115,7 @@ def manejador(token,origen):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--unidad",choices=("01","02"))
+    parser.add_argument("--unidad",choices=tuple(n.zfill(2) for n in MODULOS))
     parser.add_argument("--puerto",type=int,default=CONFIG["puerto"])
     parser.add_argument("--origen",default=CONFIG["plataforma_url"])
     parser.add_argument("--nuevo-token",action="store_true")

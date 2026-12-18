@@ -1,4 +1,4 @@
-"""Comprobaciones locales de Python Data Structures · Unidad 01."""
+"""Comprobaciones locales de Python Data Structures · Unidades 01 a 03."""
 from pathlib import Path
 import hashlib
 import json
@@ -8,7 +8,8 @@ import sys
 BASE = Path(__file__).resolve().parent
 REGISTRO = BASE / ".curso/resultados.json"
 LABS = json.loads((BASE / "laboratorios.json").read_text(encoding="utf8"))
-PASOS = {u: [f"{u}.1", f"{u}.2", f"{u}.3", u] for u in ("1", "2")}
+MODULOS = {"1": "tareas", "2": "colecciones", "3": "agenda"}
+PASOS = {u: [f"{u}.1", f"{u}.2", f"{u}.3", u] for u in MODULOS}
 
 
 def prueba(condicion, mensaje):
@@ -69,6 +70,14 @@ Revisar: [31]
 #31 | Leer | media | Pendiente | T01"""
 
 
+SALIDA_03 = """Alta 42: creada
+Completar 31: completada
+Eliminar 27: eliminada
+Consulta 27: ausente
+Consulta 31: #31 | Leer | media | Hecha | T01
+Agenda: [14, 31, 42]"""
+
+
 def ejecutar(args):
     try:
         r=subprocess.run([sys.executable,"-B",*args],cwd=BASE,capture_output=True,text=True,encoding="utf8",timeout=5,stdin=subprocess.DEVNULL)
@@ -84,17 +93,23 @@ def main(args):
     unidad = args[0].split(".")[0] if args else ""
     pasos = PASOS.get(unidad, [])
     if not lab and (len(args)!=1 or args[0] not in pasos):
-        print("Usa 1.1 a 1.3, 1, 2.1 a 2.3, 2 o lab seguido del nombre del ejercicio sin .py.")
+        print("Usa 1.1 a 1.3, 1, 2.1 a 2.3, 2, 3.1 a 3.3, 3 o lab seguido del nombre del ejercicio sin .py.")
         return 2
-    ruta=BASE/("labs/"+args[1]+".py" if lab else "centro/colecciones.py" if unidad=="2" else "centro/tareas.py")
+    ruta=BASE/("labs/"+args[1]+".py" if lab else f"centro/{MODULOS[unidad]}.py")
     if not ruta.is_file() or ruta.resolve()!=ruta:
         print("Revisa el archivo",ruta.name)
         return 1
     huella=hashlib.sha256(ruta.read_bytes()).hexdigest()
     datos=json.loads(REGISTRO.read_text()) if REGISTRO.exists() else {}
     dependencias = {}
-    if unidad=="2":
-        dependencias["tareas"] = hashlib.sha256((BASE/"centro/tareas.py").read_bytes()).hexdigest()
+    if not lab:
+        for numero, modulo in MODULOS.items():
+            if numero < unidad:
+                anterior = BASE / f"centro/{modulo}.py"
+                if not anterior.is_file() or anterior.resolve() != anterior:
+                    print("Revisa el módulo anterior", anterior.name)
+                    return 1
+                dependencias[modulo] = hashlib.sha256(anterior.read_bytes()).hexdigest()
     def guardar(clave,error=""):
         datos[clave]=dict(ok=not error,huella=huella,dependencias=dependencias,intentos=datos.get(clave,{}).get("intentos",0)+1,pendientes=[error] if error else [])
     fallo=""
@@ -112,15 +127,18 @@ def main(args):
         nivel=pasos.index(clave)+1
         for i in range(1,nivel+1):
             try:
-                if unidad=="2":
+                if unidad in ("2","3"):
                     if i==4:
-
                         ejecutar(["-m","centro.pruebas"])
                         ejecutar(["-c","from comprobar import comprobar; comprobar(4)"])
-                    prueba(ejecutar(["-c", f"from comprobar_colecciones import comprobar; comprobar({i}); print('OK')"])=="OK",
+                        if unidad=="3":
+                            ejecutar(["-c","from comprobar_colecciones import comprobar; comprobar(4)"])
+                            prueba(ejecutar(["-m","centro.colecciones"])==SALIDA, "Revisa la entrega de la unidad 02.")
+                    modulo = MODULOS[unidad]
+                    prueba(ejecutar(["-c", f"from comprobar_{modulo} import comprobar; comprobar({i}); print('OK')"])=="OK",
                            "Devuelve los resultados sin imprimir dentro de las funciones.")
                     if i==4:
-                        prueba(ejecutar(["-m","centro.colecciones"])==SALIDA, "Comprueba el lote de ejemplo y las fichas de la unidad 01.")
+                        prueba(ejecutar(["-m","centro."+modulo])==(SALIDA_03 if unidad=="3" else SALIDA), "Comprueba la salida completa del módulo de la misión.")
                     guardar(pasos[i-1])
                     continue
                 if i==4:

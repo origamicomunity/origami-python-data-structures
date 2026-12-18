@@ -16,5 +16,14 @@
   "02.6": "[2, 3, 4]",
   "02.7": "[9]",
   "02.8": "False True 1",
-  "extra02": "[5, 7, 8, 9]\n[2]\n[8]"
+  "extra02": "[5, 7, 8, 9]\n[2]\n[8]",
+  "03.1": "9 False\n2 True",
+  "03.2": "True\nFalse",
+  "03.3": "0 False True",
+  "03.4": "[2, 5] creada duplicada",
+  "03.5": "False True",
+  "03.6": "completada\nya hecha",
+  "03.7": "[8, 2, 5]\n[8, 5]",
+  "03.8": "[4] [4, 7, 9] creada",
+  "extra03": "devuelto\nya devuelto\nausente\nFalse True"
 }
