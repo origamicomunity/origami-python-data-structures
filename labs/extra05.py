@@ -1,0 +1,2 @@
+# En una biblioteca tienes tres libros. Sol apunta a la autora A1, Luna no tiene autor asignado y Mar apunta a A9. Solo A1 figura en el catálogo y se llama Ana. Muestra una línea por libro en ese orden. Separa título y detalle con una barra vertical entre espacios. Usa el nombre si existe, Sin autor si falta la referencia y Revisar seguido del código si es desconocido.
+# Escribe tu solución debajo.

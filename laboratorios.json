@@ -34,5 +34,14 @@
   "04.6": "[2, 10, 4]",
   "04.7": "0 None",
   "04.8": "3 8\n3 None",
-  "extra04": "[2, 8]\nFalse"
+  "extra04": "[2, 8]\nFalse",
+  "05.1": "8 Datos True",
+  "05.2": "Agentes I\nAgentes I",
+  "05.3": "Python None",
+  "05.4": "vinculada\nsin taller\ndesconocida",
+  "05.5": "vinculada 4 5",
+  "05.6": "T02\nT02\nNone",
+  "05.7": "#3 | Web\n#8 | Revisar T08",
+  "05.8": "T04\n[3]\nFalse",
+  "extra05": "Sol | Ana\nLuna | Sin autor\nMar | Revisar A9"
 }

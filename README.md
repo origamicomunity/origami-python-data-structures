@@ -1,4 +1,4 @@
-# Python Data Structures · Unidades 01 a 04
+# Python Data Structures · Unidades 01 a 05
 
 [Guía de la unidad](https://origami-agent-playground.vercel.app/#/estructuras/01/teoria) · [Práctica](https://origami-agent-playground.vercel.app/#/estructuras/01/practica) · [Repaso](https://origami-agent-playground.vercel.app/#/estructuras/01/repaso)
 
@@ -103,3 +103,23 @@ Desde la carpeta de la nueva versión comprueba la entrega previa y deja abierto
 | Misión | Preparar la vista y consultar por dos caminos | `python3 -m centro.busqueda` y luego `python3 comprobar.py 4` |
 
 Los ejercicios opcionales se comprueban con `python3 comprobar.py lab 04.1` hasta `04.8` o `extra04`. Conserva tu agenda y el orden de entrada. Solo cambia la vista que preparas para la persona que consulta.
+
+## Unidad 05 · Datos relacionados
+
+En **centro/relaciones.py** vas a conectar la agenda de la 04 con cuatro talleres ficticios en memoria. Una tarea puede tener una referencia válida, no pertenecer a ningún taller o conservar un código que debes revisar.
+
+Si vienes de una edición anterior, extrae la descarga de la unidad 05 en otra carpeta. Puedes usar la base incluida o llevar tus módulos anteriores a `centro` conservando el nuevo `relaciones.py`. Mantén los comprobadores y el servidor de la descarga nueva.
+
+    python3 comprobar.py 4
+    python3 visualizer/server.py --unidad 05
+
+Si usas el frontend local añade `--origen` y la dirección sin la ruta. Deja el servidor abierto y trabaja en otra terminal junto a comprobar.py.
+
+| Paso | Objetivo | Comprobación |
+| --- | --- | --- |
+| 5.1 | Resolver una referencia y distinguir sus tres estados | `python3 comprobar.py 5.1` |
+| 5.2 | Vincular o desvincular sin perder el vínculo anterior ante un error | `python3 comprobar.py 5.2` |
+| 5.3 | Mostrar el nombre vigente o explicar la ausencia | `python3 comprobar.py 5.3` |
+| Misión | Asignar la lectura 47 al taller T03 y preparar el informe | `python3 -m centro.relaciones` y luego `python3 comprobar.py 5` |
+
+Comprueba los laboratorios con `python3 comprobar.py lab 05.1` hasta `05.8` o `extra05`. Conserva las funciones para la integración de la agenda en la unidad 06.

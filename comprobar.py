@@ -1,4 +1,4 @@
-"""Comprobaciones locales de Python Data Structures · Unidades 01 a 04."""
+"""Comprobaciones locales de Python Data Structures · Unidades 01 a 05."""
 from pathlib import Path
 import hashlib
 import json
@@ -8,7 +8,7 @@ import sys
 BASE = Path(__file__).resolve().parent
 REGISTRO = BASE / ".curso/resultados.json"
 LABS = json.loads((BASE / "laboratorios.json").read_text(encoding="utf8"))
-MODULOS = {"1": "tareas", "2": "colecciones", "3": "agenda", "4": "busqueda"}
+MODULOS = {"1": "tareas", "2": "colecciones", "3": "agenda", "4": "busqueda", "5": "relaciones"}
 PASOS = {u: [f"{u}.1", f"{u}.2", f"{u}.3", u] for u in MODULOS}
 
 
@@ -84,7 +84,13 @@ Por prioridad: [49, 63, 47, 58]
 ID 31: #31 | Leer | media | Hecha | T01
 ID 27: ausente
 ID 49: #49 | Leer notas | alta | Pendiente | T01"""
-SALIDAS = {"2": SALIDA, "3": SALIDA_03, "4": SALIDA_04}
+SALIDA_05 = """Cambio #47: vinculada
+#49 | Leer notas | T01 · Python
+#63 | Leer notas | T02 · Agentes
+#47 | Leer guía | T03 · Datos
+#58 | Leer | Sin taller
+#71 | Leer temario | Revisar T99"""
+SALIDAS = {"2": SALIDA, "3": SALIDA_03, "4": SALIDA_04, "5": SALIDA_05}
 
 
 def ejecutar(args):
@@ -102,7 +108,7 @@ def main(args):
     unidad = args[0].split(".")[0] if args else ""
     pasos = PASOS.get(unidad, [])
     if not lab and (len(args)!=1 or args[0] not in pasos):
-        print("Usa 1.1 a 1.3, 1, 2.1 a 2.3, 2, 3.1 a 3.3, 3, 4.1 a 4.3, 4 o lab seguido del nombre del ejercicio sin .py.")
+        print("Usa 1.1 a 1.3, 1, 2.1 a 2.3, 2, 3.1 a 3.3, 3, 4.1 a 4.3, 4, 5.1 a 5.3, 5 o lab seguido del nombre del ejercicio sin .py.")
         return 2
     ruta=BASE/("labs/"+args[1]+".py" if lab else f"centro/{MODULOS[unidad]}.py")
     if not ruta.is_file() or ruta.resolve()!=ruta:
@@ -136,16 +142,15 @@ def main(args):
         nivel=pasos.index(clave)+1
         for i in range(1,nivel+1):
             try:
-                if unidad in ("2","3","4"):
+                if unidad != "1":
                     if i==4:
                         ejecutar(["-m","centro.pruebas"])
                         ejecutar(["-c","from comprobar import comprobar; comprobar(4)"])
-                        if unidad in ("3","4"):
-                            ejecutar(["-c","from comprobar_colecciones import comprobar; comprobar(4)"])
-                            prueba(ejecutar(["-m","centro.colecciones"])==SALIDA, "Revisa la entrega de la unidad 02.")
-                        if unidad=="4":
-                            ejecutar(["-c","from comprobar_agenda import comprobar; comprobar(4)"])
-                            prueba(ejecutar(["-m","centro.agenda"])==SALIDA_03, "Revisa la entrega de la unidad 03.")
+                        for numero in range(2, int(unidad)):
+                            anterior = MODULOS[str(numero)]
+                            ejecutar(["-c", f"from comprobar_{anterior} import comprobar; comprobar(4)"])
+                            prueba(ejecutar(["-m", "centro."+anterior]) == SALIDAS[str(numero)],
+                                   f"Revisa la entrega de la unidad {numero:02d}.")
                     modulo = MODULOS[unidad]
                     prueba(ejecutar(["-c", f"from comprobar_{modulo} import comprobar; comprobar({i}); print('OK')"])=="OK",
                            "Devuelve los resultados sin imprimir dentro de las funciones.")
