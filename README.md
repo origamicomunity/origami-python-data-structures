@@ -1,0 +1,49 @@
+# Python Data Structures · Unidad 01
+
+[Guía de la unidad](https://origami-agent-playground.vercel.app/#/estructuras/01/teoria) · [Práctica](https://origami-agent-playground.vercel.app/#/estructuras/01/practica) · [Repaso](https://origami-agent-playground.vercel.app/#/estructuras/01/repaso)
+
+En **Smart Task Manager** vas a distinguir dos tareas con el mismo título, invertir su orden y completar solo una. El proyecto amplía tu Python Command Center de Foundations II. El menú conserva sus cinco opciones hasta la unidad 06.
+
+## Prepara una copia
+
+Necesitas Python 3.11 o posterior. En Windows sustituye `python3` por `py -3`. Usa la biblioteca estándar de Python.
+
+    git clone https://github.com/origamicomunity/origami-python-data-structures.git estructuras-01
+    cd estructuras-01
+
+También puedes extraer el ZIP de la guía. Elige un solo método y abre la carpeta que contiene `centro`, `labs` y `comprobar.py`.
+
+Si tienes tu entrega de Foundations II, extrae su ZIP aparte y copia los seis archivos `.py` de `entrega/centro` a `centro` en esta copia nueva. Conserva `centro/tareas.py` y tu entrega original. Si prefieres usar la terminal incluida, ya puedes empezar.
+
+## Terminal 1 · Verifica tu base y conecta la guía
+
+    python3 -m centro.pruebas
+    python3 -m centro
+
+Escribe Ana, 3, 25 y 5, una respuesta por línea. Comprueba que aparece 77.0 y que el programa termina. Luego ejecuta el servidor y deja la terminal abierta.
+
+    python3 visualizer/server.py
+
+Abre el enlace privado o pega el código en la sección de práctica. Si usas el frontend local, añade `--origen http://127.0.0.1:5187` con el puerto que corresponda. Detén el servidor con Ctrl+C. Si compartiste tu código por accidente, reinicia con `--nuevo-token`. No compartas la carpeta `.curso`.
+
+## Terminal 2 · Tres retos y una misión
+
+Edita `centro/tareas.py` en la misma carpeta. Reemplaza cada `raise NotImplementedError` por tu código y guarda antes de comprobar. Conserva las marcas TODO y las funciones anteriores.
+
+| Paso | Objetivo | Comprobación |
+| --- | --- | --- |
+| 1.1 | Crear un diccionario independiente por tarea | `python3 comprobar.py 1.1` |
+| 1.2 | Devolver la ficha legible de la tarea | `python3 comprobar.py 1.2` |
+| 1.3 | Completar una copia sin cambiar el original | `python3 comprobar.py 1.3` |
+| Misión | Mostrar las dos tareas llamadas Leer | `python3 -m centro.tareas` y luego `python3 comprobar.py 1` |
+
+Cada registro incluye `id` (entero), `title` (texto), `priority` (alta, media o baja), `completed` (booleano) y `taller_id` (texto o None).
+
+## Laboratorios opcionales
+
+Edita el archivo de la consigna y compruébalo en la segunda terminal.
+
+    python3 labs/01.1.py
+    python3 comprobar.py lab 01.1
+
+Sustituye `01.1` por el número del laboratorio hasta `01.8` o por `extra01` para el desafío de transferencia.
