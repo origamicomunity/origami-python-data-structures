@@ -1,4 +1,4 @@
-# Python Data Structures · Unidades 01 a 03
+# Python Data Structures · Unidades 01 a 04
 
 [Guía de la unidad](https://origami-agent-playground.vercel.app/#/estructuras/01/teoria) · [Práctica](https://origami-agent-playground.vercel.app/#/estructuras/01/practica) · [Repaso](https://origami-agent-playground.vercel.app/#/estructuras/01/repaso)
 
@@ -85,3 +85,21 @@ En la segunda terminal trabaja en **centro/agenda.py**. Conserva el lote inicial
 | Misión | Eliminar por ID y encadenar los cambios en una sesión | `python3 -m centro.agenda` y luego `python3 comprobar.py 3` |
 
 Para los laboratorios ejecuta `python3 comprobar.py lab 03.1` hasta `03.8` o `extra03`. La agenda vive en memoria y el menú original se conserva.
+
+## Unidad 04 · Buscar y ordenar
+
+Edita **centro/busqueda.py**. El ejemplo reconstruye la agenda de la unidad 03 con tus funciones y añade cinco tareas. Si no tienes este módulo, extrae el ZIP de la unidad 04 en una carpeta nueva. Puedes copiar allí tus módulos anteriores dentro de `centro`, conservando `busqueda.py`. La descarga incluye una base de referencia hasta la unidad 03.
+
+Desde la carpeta de la nueva versión comprueba la entrega previa y deja abierto el servidor. Si usas el frontend local añade `--origen` con su dirección sin la ruta.
+
+    python3 comprobar.py 3
+    python3 visualizer/server.py --unidad 04
+
+| Paso | Objetivo | Comprobación |
+| --- | --- | --- |
+| 4.1 | Filtrar pendientes por parte del título | `python3 comprobar.py 4.1` |
+| 4.2 | Ordenar por prioridad y desempatar por título e ID | `python3 comprobar.py 4.2` |
+| 4.3 | Construir un índice por ID de la agenda completa | `python3 comprobar.py 4.3` |
+| Misión | Preparar la vista y consultar por dos caminos | `python3 -m centro.busqueda` y luego `python3 comprobar.py 4` |
+
+Los ejercicios opcionales se comprueban con `python3 comprobar.py lab 04.1` hasta `04.8` o `extra04`. Conserva tu agenda y el orden de entrada. Solo cambia la vista que preparas para la persona que consulta.

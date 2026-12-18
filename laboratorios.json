@@ -25,5 +25,14 @@
   "03.6": "completada\nya hecha",
   "03.7": "[8, 2, 5]\n[8, 5]",
   "03.8": "[4] [4, 7, 9] creada",
-  "extra03": "devuelto\nya devuelto\nausente\nFalse True"
+  "extra03": "devuelto\nya devuelto\nausente\nFalse True",
+  "04.1": "[7, 9] 3",
+  "04.2": "True\nFalse",
+  "04.3": "[5, 8, 4]",
+  "04.4": "[9, 7, 3]\n[9, 3, 7]",
+  "04.5": "['alta', 'media', 'baja']",
+  "04.6": "[2, 10, 4]",
+  "04.7": "0 None",
+  "04.8": "3 8\n3 None",
+  "extra04": "[2, 8]\nFalse"
 }

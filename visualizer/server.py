@@ -13,7 +13,7 @@ import webbrowser
 BASE = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((BASE/"plataforma.json").read_text(encoding="utf8"))
 CURSO = CONFIG["curso"]
-MODULOS = {"1": "tareas", "2": "colecciones", "3": "agenda"}
+MODULOS = {"1": "tareas", "2": "colecciones", "3": "agenda", "4": "busqueda"}
 ARCHIVOS = {m: f"centro/{m}.py" for m in MODULOS.values()}
 for unidad in MODULOS:
     for lab in [f"0{unidad}.{i}" for i in range(1,9)] + [f"extra0{unidad}"]:
