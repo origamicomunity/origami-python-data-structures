@@ -1,6 +1,9 @@
 from .operaciones import convertir, calcular
 from .menu import mostrar_menu, saludar
 
+# >>> TODO 6.3 · Importa abrir_agenda, indexar y talleres_de_prueba.
+# <<< TODO 6.3
+
 if __name__ == "__main__":
     nombre = "ORIGAMI TERMINAL"
     version = "2.10"
@@ -69,6 +72,8 @@ if __name__ == "__main__":
 
     opciones = ["Saludar", "Calcular", "Convertir temperatura", "Consultar información", "Salir"]
     historial = []
+    # >>> TODO 6.3 · Añade Agenda y prepara la sesión una sola vez.
+    # <<< TODO 6.3
     while en_marcha:
         mostrar_menu(opciones)
         opcion = input("Opción: ")
@@ -123,6 +128,8 @@ if __name__ == "__main__":
         elif opcion == "5":
             print("Hasta pronto.")
             break
+        # >>> TODO 6.3 · Conecta la opción 6 y recoge la agenda que vuelve.
+        # <<< TODO 6.3
         else:
             print("Opción inválida.")
             continue

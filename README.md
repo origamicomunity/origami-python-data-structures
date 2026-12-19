@@ -1,4 +1,4 @@
-# Python Data Structures · Unidades 01 a 05
+# Python Data Structures · Unidades 01 a 06
 
 [Guía de la unidad](https://origami-agent-playground.vercel.app/#/estructuras/01/teoria) · [Práctica](https://origami-agent-playground.vercel.app/#/estructuras/01/practica) · [Repaso](https://origami-agent-playground.vercel.app/#/estructuras/01/repaso)
 
@@ -123,3 +123,23 @@ Si usas el frontend local añade `--origen` y la dirección sin la ruta. Deja el
 | Misión | Asignar la lectura 47 al taller T03 y preparar el informe | `python3 -m centro.relaciones` y luego `python3 comprobar.py 5` |
 
 Comprueba los laboratorios con `python3 comprobar.py lab 05.1` hasta `05.8` o `extra05`. Conserva las funciones para la integración de la agenda en la unidad 06.
+
+## Unidad 06 · Una agenda dentro de la terminal
+
+Abre una copia del proyecto y conserva tu entrega de la 05. Si vienes del ZIP de la unidad 06 puedes usar sus cinco módulos de referencia o reemplazar tareas.py, colecciones.py, agenda.py, busqueda.py y relaciones.py por tus soluciones. Mantén el nuevo terminal.py, pruebas_agenda.py y los comprobadores. Si traes tu propio __main__.py, incorpora las tres zonas 6.3 en los lugares indicados en la guía. El menú inicial sigue teniendo cinco opciones hasta que hagas el reto 6.3.
+
+    python3 comprobar.py 5
+    python3 visualizer/server.py --unidad 06
+
+Para el frontend local añade --origen y la dirección de la guía sin la ruta. Abre una segunda terminal en la misma carpeta.
+
+| Paso | Archivo y objetivo | Comprobación |
+| --- | --- | --- |
+| 6.1 | centro/terminal.py · validar y crear una tarea | python3 comprobar.py 6.1 |
+| 6.2 | centro/terminal.py · presentar las pendientes por prioridad | python3 comprobar.py 6.2 |
+| 6.3 | centro/__main__.py · añadir la opción 6 y conservar la sesión | python3 comprobar.py 6.3 |
+| Misión | centro/terminal.py · listar por taller y probar la entrega | python3 comprobar.py 6 |
+
+Prueba la sesión de GUIA_ENTREGA.md con python3 -m centro. En la agenda, 0 vuelve al menú principal y allí 5 cierra el programa. Al reiniciar se pierden los datos de la sesión. Los laboratorios opcionales se comprueban con python3 comprobar.py lab 06.1 hasta 06.8 y extra06.
+
+Cuando apruebes la misión, el comprobador generará smart-task-manager.zip junto a comprobar.py sin sobrescribir entregas anteriores. Extrae la copia más reciente en otra carpeta y sigue entrega/README.md sin el servidor. Conserva esa versión para el curso de persistencia.

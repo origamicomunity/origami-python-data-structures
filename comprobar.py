@@ -1,4 +1,4 @@
-"""Comprobaciones locales de Python Data Structures · Unidades 01 a 05."""
+"""Comprobaciones locales de Python Data Structures · Unidades 01 a 06."""
 from pathlib import Path
 import hashlib
 import json
@@ -8,7 +8,7 @@ import sys
 BASE = Path(__file__).resolve().parent
 REGISTRO = BASE / ".curso/resultados.json"
 LABS = json.loads((BASE / "laboratorios.json").read_text(encoding="utf8"))
-MODULOS = {"1": "tareas", "2": "colecciones", "3": "agenda", "4": "busqueda", "5": "relaciones"}
+MODULOS = {"1": "tareas", "2": "colecciones", "3": "agenda", "4": "busqueda", "5": "relaciones", "6": "terminal"}
 PASOS = {u: [f"{u}.1", f"{u}.2", f"{u}.3", u] for u in MODULOS}
 
 
@@ -108,7 +108,7 @@ def main(args):
     unidad = args[0].split(".")[0] if args else ""
     pasos = PASOS.get(unidad, [])
     if not lab and (len(args)!=1 or args[0] not in pasos):
-        print("Usa 1.1 a 1.3, 1, 2.1 a 2.3, 2, 3.1 a 3.3, 3, 4.1 a 4.3, 4, 5.1 a 5.3, 5 o lab seguido del nombre del ejercicio sin .py.")
+        print("Usa 1.1 a 1.3, 1, 2.1 a 2.3, 2, 3.1 a 3.3, 3, 4.1 a 4.3, 4, 5.1 a 5.3, 5, 6.1 a 6.3, 6 o lab seguido del nombre del ejercicio sin .py.")
         return 2
     ruta=BASE/("labs/"+args[1]+".py" if lab else f"centro/{MODULOS[unidad]}.py")
     if not ruta.is_file() or ruta.resolve()!=ruta:
@@ -125,6 +125,13 @@ def main(args):
                     print("Revisa el módulo anterior", anterior.name)
                     return 1
                 dependencias[modulo] = hashlib.sha256(anterior.read_bytes()).hexdigest()
+        if unidad == "6":
+            for nombre in ("__main__", "__init__", "menu", "operaciones", "validaciones", "pruebas", "pruebas_agenda", "guia_entrega"):
+                archivo = BASE / ("GUIA_ENTREGA.md" if nombre == "guia_entrega" else f"centro/{nombre}.py")
+                if archivo.resolve() != archivo or not archivo.is_file():
+                    print("Revisa el archivo de entrega", archivo.name)
+                    return 1
+                dependencias[nombre] = hashlib.sha256(archivo.read_bytes()).hexdigest()
     def guardar(clave,error=""):
         datos[clave]=dict(ok=not error,huella=huella,dependencias=dependencias,intentos=datos.get(clave,{}).get("intentos",0)+1,pendientes=[error] if error else [])
     fallo=""
@@ -154,7 +161,10 @@ def main(args):
                     modulo = MODULOS[unidad]
                     prueba(ejecutar(["-c", f"from comprobar_{modulo} import comprobar; comprobar({i}); print('OK')"])=="OK",
                            "Devuelve los resultados sin imprimir dentro de las funciones.")
-                    if i==4:
+                    if i==4 and unidad=="6":
+                        archivo = ejecutar(["-c", "from comprobar_terminal import empaquetar; print(empaquetar())"])
+                        print("Entrega verificada en una carpeta limpia:", archivo)
+                    elif i==4:
                         prueba(ejecutar(["-m","centro."+modulo])==SALIDAS[unidad], "Comprueba la salida completa del módulo de la misión.")
                     guardar(pasos[i-1])
                     continue

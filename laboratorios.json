@@ -43,5 +43,14 @@
   "05.6": "T02\nT02\nNone",
   "05.7": "#3 | Web\n#8 | Revisar T08",
   "05.8": "T04\n[3]\nFalse",
-  "extra05": "Sol | Ana\nLuna | Sin autor\nMar | Revisar A9"
+  "extra05": "Sol | Ana\nLuna | Sin autor\nMar | Revisar A9",
+  "06.1": "Leer | Guía",
+  "06.2": "0\nRevisar\n12",
+  "06.3": "duplicada [4]\ncreada [4, 7]",
+  "06.4": "[2, 8]\n[8, 5, 2]",
+  "06.5": "['N', 'P']\nMenú",
+  "06.6": "[4, 7]\n3",
+  "06.7": "1\n3",
+  "06.8": "[47, 63]\n[47, 63, 49]",
+  "extra06": "[4, 7]\n[]"
 }
